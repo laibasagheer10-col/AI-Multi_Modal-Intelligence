@@ -1,0 +1,9 @@
+EDA INSIGHTS REPORT
+------------------------------------
+1. Total clean records analyzed: 1 rows across 27 columns.
+2. Dataset memory footprint: 2770 bytes.
+3. Duplicates detected: 0 (0.0%).
+4. Average Title Character Length: 45.0 characters.
+5. Average Post Text Character Length: 535.0 characters.
+6. Top Frequent Words in dataset: ['developer', 'looking', 'app', 'help', 'time'].
+7. Visualizations successfully generated: Line chart, Bar chart, Histogram, Scatter plot, Box plot, Correlation heatmap.

@@ -1,0 +1,11 @@
+image,chart_type,extracted_title,categories,values,maximum,minimum,mean,extraction_confidence
+00000671.png,alluvial_diagram_plain_chart_01,Curators,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,0.8850
+00002907.png,alluvial_diagram_plain_chart_01,POSITIVE IMPACT,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,0.8333
+00000264.png,alluvial_diagram_01_dark,Private Schools Outspend Public,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,0.8992
+00008520.png,alluvial_diagram_01_dark,ART GALLERY WEEKEND,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,0.8527
+00002407.png,bump_chart_09,Fluctuating Military Spending,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,0.9609
+00012938.png,bump_chart_09,Trends in Urban Water Consumption,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,0.9392
+00001305.png,bump_chart_13,INCREASING TEACHER RETENTION RATES in Math and Science,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,0.9302
+00006883.png,bump_chart_13,DEMOGRAPHIC DIFFERENCES,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,UNAVAILABLE,0.9097
+00003660.png,horizontal_group_bar_chart_03,Art Therapy,"New York; NY; Depression; Anxiety Disorder; PTSD; Bipolar Disorder; Schizophrenia; Eating Disorder; Los Angeles; CA; Chicago, IL",75.0; 60.0; 90.0; 4105.0; 7120.0; 82.0; 70.0; 55.0; 85.0,Bipolar Disorder = 7120.0,Los Angeles; CA = 55.0,1304.6667,0.8744
+00015406.png,horizontal_group_bar_chart_03,Berlin Outpaces Manchester in Electrical Patents,Berlin had a significantly higher rate of; electrical technology patent filings than; Manchester; 1870; 1875; 1880; 1885; 1890; 1895; 1900; Berlin,12.0; 25.0; 45.0; 70.0; 95.0; 120.0; 145.0; 18.0; 42.0; 75.0; 110.0,1885 = 145.0,Berlin had a significantly higher rate of = 12.0,68.8182,0.9304

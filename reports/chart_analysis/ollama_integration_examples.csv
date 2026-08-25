@@ -1,0 +1,5 @@
+detected_chart_type,confidence,question,answer
+Horizontal Group Bar Chart,98.5%,What type of chart is this?,This is classified as a Horizontal Group Bar Chart with 98.5% confidence. It represents clustered bar charts plotted horizontally.
+Horizontal Group Bar Chart,98.5%,What is the highest category value?,Numerical chart-data extraction is not currently available. I can only confirm that this is a Horizontal Group Bar Chart with 98.5% confidence.
+Alluvial Diagram (Plain),99.9%,How confident are you about the chart type?,The vision model is 99.9% confident that this image represents an Alluvial Diagram (Plain).
+Uncertain Chart Type,34.2%,What does this chart represent?,The chart classifier is uncertain about the chart type. Its highest-probability prediction is 'Bump Chart (Variation 13)' with confidence 34.2%.

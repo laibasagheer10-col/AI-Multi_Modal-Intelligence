@@ -1,0 +1,3 @@
+model_name,problem_type,cv_score,cv_std,mae,mse,rmse,r2_score
+KNN Regressor,regression,0.072,0.1699,13.595,400.409,20.0102,0.1882
+Linear Regression,regression,-0.0075,0.1018,18.3583,504.6533,22.4645,-0.0231

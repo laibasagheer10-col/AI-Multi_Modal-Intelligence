@@ -1,0 +1,2 @@
+model_name,best_params,best_cv_score,pre_tuning_test_score,post_tuning_test_score
+Lasso Regression,{'alpha': 1.0},0.4541,0.4669,0.4669

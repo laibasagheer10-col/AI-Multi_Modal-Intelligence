@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Data & Output (Ignore dynamic datasets but keep folders)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/debug/
+
+# Playwright & Browser cache
+browser_profile/
+.playwright/
+
+# Environment & Secrets
+.env
+*.pem
+*.key
+.DS_Store
+
+# Large YOLO model weights
+*.weights
+

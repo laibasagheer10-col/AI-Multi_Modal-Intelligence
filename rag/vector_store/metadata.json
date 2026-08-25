@@ -1,0 +1,14 @@
+{
+  "total_documents": 7,
+  "total_chunks": 53,
+  "embedding_dimension": 2970,
+  "document_sources": [
+    "README.md",
+    "01_project_overview.md",
+    "05_google_lens_chatbot_and_rag.md",
+    "06_architecture_and_operations.md",
+    "04_computer_vision_and_charts.md",
+    "03_ml_and_deep_learning.md",
+    "02_reddit_and_eda.md"
+  ]
+}

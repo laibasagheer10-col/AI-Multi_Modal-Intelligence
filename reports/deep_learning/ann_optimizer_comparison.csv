@@ -1,0 +1,4 @@
+Optimizer,Train_Loss,Val_Loss,Train_Accuracy,Val_Accuracy
+SGD,0.5777,0.5392,0.7688,0.9176
+ADAM,0.044,0.0854,0.9874,0.9647
+RMSPROP,0.0405,0.0692,0.9899,0.9647

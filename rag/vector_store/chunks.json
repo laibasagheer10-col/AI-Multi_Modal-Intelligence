@@ -1,0 +1,320 @@
+[
+  {
+    "source": "01_project_overview.md",
+    "header": "# AI-Powered Multi-Modal Intelligence and Analysis Platform",
+    "text": "# AI-Powered Multi-Modal Intelligence and Analysis Platform",
+    "id": 0
+  },
+  {
+    "source": "01_project_overview.md",
+    "header": "## Executive Overview",
+    "text": "## Executive Overview\nThe AI-Powered Multi-Modal Intelligence Platform is a comprehensive, production-grade intelligence suite integrating data scraping, exploratory data analysis, classical machine learning, deep learning, computer vision, reverse visual search, standalone conversational AI, and grounded project-documentation RAG.",
+    "id": 1
+  },
+  {
+    "source": "01_project_overview.md",
+    "header": "## Primary System Objectives",
+    "text": "## Primary System Objectives\n- Provide an all-in-one unified dashboard built with Streamlit (`app.py`).\n- Execute end-to-end data workflows from web scraping to deep learning inference.\n- Support real-time computer vision for vehicle detection and chart layout parsing.\n- Offer two completely independent AI conversational systems:\n  1. **AI Chatbot**: A standalone conversational assistant for open-ended queries.\n  2. **RAG Chatbot**: A retrieval-augmented assistant grounded exclusively in project documentation.",
+    "id": 2
+  },
+  {
+    "source": "01_project_overview.md",
+    "header": "## Core Modules & Sections",
+    "text": "## Core Modules & Sections\n1. **🏠 Overview**: High-level platform metrics, lifecycle summary, and architectural flowchart.\n2. **📥 Reddit & EDA**: Playwright-based lead scraping, data cleaning, and automated EDA report generation.\n3. **🤖 Machine Learning**: Scikit-Learn classification and regression benchmarks, cross-validation, tuning, and ensembles.\n4. **🧠 ANN**: Artificial Neural Network for tabular binary medical diagnostics (Breast Cancer dataset) with optimizer comparisons (`adam`, `sgd`, `rmsprop`).\n5. **🔢 CNN**: Convolutional Neural Network for MNIST digit recognition with data augmentation and confusion matrix evaluation.\n6. **🚗 Vehicle Detection**: Real-time YOLOv3 and OpenCV detection and counting for cars, motorbikes, buses, and trucks.\n7. **📊 Chart Analysis**: MobileNetV2 layout classification, EasyOCR text extraction, statistical analysis, and plot reconstruction (strictly without chatbot/RAG).\n8. **💬 AI Chatbot**: Standalone conversational assistant powered by local Ollama (`llama3.2`).\n9. **🧠 RAG Chatbot**: Project knowledge assistant grounded in repository documentation using FAISS vector search.\n10. **🔎 Google Lens / Reverse Image Search**: Automated visual search and social profile discovery using Playwright and Chromium.",
+    "id": 3
+  },
+  {
+    "source": "02_reddit_and_eda.md",
+    "header": "# Phase 1 & 2: Reddit Data Scraping, Preprocessing & EDA",
+    "text": "# Phase 1 & 2: Reddit Data Scraping, Preprocessing & EDA",
+    "id": 4
+  },
+  {
+    "source": "02_reddit_and_eda.md",
+    "header": "## Reddit Scraping Pipeline",
+    "text": "## Reddit Scraping Pipeline\n- **Technology**: Microsoft Playwright with Chromium browser automation.\n- **Scraper Implementation**: `src/data_collection/reddit_scraper.py`\n- **Dynamic Search**: Users can specify search keywords in the Streamlit UI (e.g., `need flutter developer`, `python developer`, `react developer`).\n- **Scraping Mechanism**:\n  1. Launches Chromium browser (visible or headless mode).\n  2. Navigates to Reddit search results and scrolls dynamically to discover relevant post links.\n  3. Extracts lead fields: `title`, `author`, `subreddit`, `score`, `upvote_ratio`, `num_comments`, `created_utc`, `url`, `selftext`, and `search_keyword`.\n  4. Saves raw exports to `data/raw/reddit_posts.csv` and `data/raw/reddit_posts.json`.",
+    "id": 5
+  },
+  {
+    "source": "02_reddit_and_eda.md",
+    "header": "## Preprocessing & Data Cleaning",
+    "text": "## Preprocessing & Data Cleaning\n- **Cleaner Implementation**: `src/preprocessing/cleaner.py`\n- **Cleaning Steps**:\n  - Removes duplicate posts based on post URL and content hash.\n  - Normalizes text (removes markdown formatting, excessive whitespace, and special characters).\n  - Handles missing values in categorical and numerical attributes.\n  - Validates schemas and exports clean datasets to `data/processed/reddit_clean.csv`.",
+    "id": 6
+  },
+  {
+    "source": "02_reddit_and_eda.md",
+    "header": "## Exploratory Data Analysis (EDA)",
+    "text": "## Exploratory Data Analysis (EDA)\n- **EDA Implementation**: `src/eda/` (`overview.py`, `statistics.py`, `outliers.py`, `correlation.py`, `visualizations.py`).\n- **Generated Reports & Plots**:\n  - Missing value summaries and duplicate record audits (`reports/eda/missing_values.csv`).\n  - Numerical statistics: mean, median, standard deviation, interquartile ranges (`reports/eda/numerical_statistics.csv`).\n  - Outlier detection via IQR methods (`reports/eda/outlier_summary.csv`).\n  - Correlation heatmaps across engagement metrics (score, comments, upvote ratio).\n  - Generated visual figures: bar charts, box plots, histograms, line charts, and scatter plots saved in `reports/eda/figures/`.\n  - Automated textual insight summaries saved to `reports/eda/insights.txt`.",
+    "id": 7
+  },
+  {
+    "source": "03_ml_and_deep_learning.md",
+    "header": "# Phase 3 & 4: Machine Learning & Deep Learning (ANN & CNN)",
+    "text": "# Phase 3 & 4: Machine Learning & Deep Learning (ANN & CNN)",
+    "id": 8
+  },
+  {
+    "source": "03_ml_and_deep_learning.md",
+    "header": "## Classical Machine Learning Phase",
+    "text": "## Classical Machine Learning Phase\n- **Framework**: Scikit-Learn.\n- **Implementation**: `src/ml/` (`trainer.py`, `model_registry.py`, `classification.py`, `regression.py`, `cross_validation.py`, `tuning.py`, `ensembles.py`, `evaluation.py`).\n- **Benchmark Datasets**:\n  - **Classification**: Scikit-learn Breast Cancer dataset (569 samples, 30 continuous features, binary target: Malignant vs. Benign).\n  - **Regression**: Scikit-learn Diabetes dataset (442 samples, 10 physiological features).\n- **Classification Models Implemented**:\n  - Support Vector Classifier (SVC) — achieves top performance.\n  - Random Forest Classifier.\n  - Logistic Regression.\n  - Decision Tree Classifier.\n  - K-Nearest Neighbors (KNN).\n  - Gradient Boosting Classifier.\n  - Ensembles: Voting Classifier (Soft & Hard) and Stacking Classifier.\n- **Regression Models Implemented**:\n  - Linear Regression, Ridge Regression, Lasso Regression, Random Forest Regressor, Gradient Boosting Regressor, Support Vector Regressor (SVR).\n- **Evaluation Metrics**: Accuracy, Precision, Recall, F1-Score, ROC-AUC, Mean Squared Error (MSE), R-squared ($R^2$).\n- **Artifacts Saved**: Evaluation tables and confusion matrices under `reports/ml/` and model serializations under `models/trained/`.",
+    "id": 9
+  },
+  {
+    "source": "03_ml_and_deep_learning.md",
+    "header": "## Deep Learning: Artificial Neural Network (ANN)",
+    "text": "## Deep Learning: Artificial Neural Network (ANN)\n- **Framework**: TensorFlow 2.x & Keras.\n- **Implementation**: `src/deep_learning/ann/` (`model.py`, `trainer.py`, `predictor.py`).\n- **Dataset**: Tabular Breast Cancer diagnostic dataset with standard scaling (`StandardScaler`).\n- **Architecture**:\n  - Input Layer matching feature dimensionality (30 inputs).\n  - Fully Connected (Dense) Hidden Layers with configurable units (e.g. 64, 32, 16) and Dropout regularization (rate: 0.2 - 0.3).\n  - Output Layer: Single sigmoid neuron for binary probability prediction.\n- **Supported Activations**: ReLU, LeakyReLU, ELU, Tanh, Sigmoid.\n- **Supported Optimizers**: `adam`, `sgd`, `rmsprop`.\n- **Key Features**:\n  - Interactive training with live loss/accuracy curves.\n  - Multi-optimizer benchmark comparing convergence speed, validation loss, and test accuracy.\n  - Single-sample diagnostic probability prediction interface in the dashboard.",
+    "id": 10
+  },
+  {
+    "source": "03_ml_and_deep_learning.md",
+    "header": "## Deep Learning: Convolutional Neural Network (CNN)",
+    "text": "## Deep Learning: Convolutional Neural Network (CNN)\n- **Framework**: TensorFlow 2.x & Keras.\n- **Implementation**: `src/deep_learning/cnn/` (`model.py`, `trainer.py`, `augmentation.py`, `predictor.py`).\n- **Dataset**: MNIST Handwritten Digits dataset (60,000 training images, 10,000 test images, 28x28 grayscale).\n- **Architectures Compared**:\n  - **Model A (Baseline CNN)**: Conv2D(32, (3,3), relu) -> MaxPooling2D((2,2)) -> Conv2D(64, (3,3), relu) -> MaxPooling2D((2,2)) -> Flatten -> Dense(128, relu) -> Dropout(0.5) -> Dense(10, softmax). Achieved **99.04%** test accuracy.\n  - **Model B (Deep CNN / Alternate)**: Multi-stage convolutions with batch normalization and varying dropout rates.\n- **Data Augmentation Pipeline**:\n  - Random rotation (±10 degrees), width/height shifts (±10%), zoom range (±10%).\n  - Comparison of accuracy and robustness between unaugmented and augmented training.\n- **Interactive UI**: Real-time digit prediction from MNIST test split or custom uploaded digit images.",
+    "id": 11
+  },
+  {
+    "source": "04_computer_vision_and_charts.md",
+    "header": "# Phase 5 & 6: Computer Vision — Vehicle Detection & Chart Analysis",
+    "text": "# Phase 5 & 6: Computer Vision — Vehicle Detection & Chart Analysis",
+    "id": 12
+  },
+  {
+    "source": "04_computer_vision_and_charts.md",
+    "header": "## Vehicle Detection Module",
+    "text": "## Vehicle Detection Module\n- **Technology**: OpenCV `dnn` module with YOLOv3 deep neural network architecture.\n- **Implementation**: `src/computer_vision/vehicle_monitoring/` (`detector.py`, `processor.py`, `config.py`).\n- **Target Vehicle Classes**:\n  - `car` (COCO class ID 2)\n  - `motorbike` (COCO class ID 3)\n  - `bus` (COCO class ID 5)\n  - `truck` (COCO class ID 7)\n- **Model Files & Paths**:\n  - `yolov3.cfg`: Neural network architecture definition.\n  - `yolov3.weights`: Pre-trained YOLO weights (Darknet format).\n  - `coco.names`: 80-class COCO label mapping.\n- **Input Modes Supported**:\n  1. **Upload Image**: Performs single-image inference, draws bounding boxes with confidence scores, displays summary counters, and generates tabular detection logs.\n  2. **Upload Video**: Frame-by-frame processing (MP4, AVI) with dynamic bounding box overlays and real-time vehicle totals.\n  3. **Live Webcam**: Real-time OpenCV video stream capture and live object bounding box rendering.\n- **Resilience**: The system catches missing weight file errors gracefully and displays informative instructions without crashing.",
+    "id": 13
+  },
+  {
+    "source": "04_computer_vision_and_charts.md",
+    "header": "## Chart Analysis Module (Computer Vision Only)",
+    "text": "## Chart Analysis Module (Computer Vision Only)\n- **Core Principle**: Chart Analysis is a dedicated computer vision and OCR pipeline. It contains **no chatbot, no RAG, no vector store, and no Ollama dependencies**.\n- **Implementation**: `src/computer_vision/chart_analysis/` (`predictor.py`, `extractor.py`, `service.py`).\n- **Processing Flow**:\n  1. **Image Upload**: Accepts PNG, JPG, JPEG, and WEBP chart images.\n  2. **Chart Classification**: MobileNetV2 deep learning classifier trained on the ChartGalaxy dataset (ImageNet pre-trained backbone, 224x224x3 input). Achieves **95.45%** accuracy across 5 distinct chart classes:\n     - `horizontal_group_bar_chart_03` (Horizontal Bar Chart)\n     - `vertical_bar_chart`\n     - `line_chart`\n     - `pie_chart`\n     - `scatter_plot`\n  3. **Confidence Scoring**: Evaluates prediction probability; flags charts below the threshold (e.g. 0.60) as `uncertain`.\n  4. **OCR & Text Extraction**: EasyOCR combined with grayscale/CLAHE contrast enhancement to parse:\n     - Title\n     - X-Axis Label\n     - Y-Axis Label\n     - Legend / Series names\n  5. **Data Extraction & Statistics**: Parses numerical values and computes:\n     - Maximum (value and corresponding category)\n     - Minimum (value and corresponding category)\n     - Mean Average\n     - Sum Total\n  6. **Plot Reconstruction**: Automatically renders a reconstructed horizontal bar chart using Matplotlib for visual validation.",
+    "id": 14
+  },
+  {
+    "source": "05_google_lens_chatbot_and_rag.md",
+    "header": "# Phase 7 & 8: Google Lens Reverse Search, AI Chatbot & RAG",
+    "text": "# Phase 7 & 8: Google Lens Reverse Search, AI Chatbot & RAG",
+    "id": 15
+  },
+  {
+    "source": "05_google_lens_chatbot_and_rag.md",
+    "header": "## Google Lens / Reverse Image Search Module",
+    "text": "## Google Lens / Reverse Image Search Module\n- **Technology**: Playwright with Chromium browser automation and BeautifulSoup HTML parser.\n- **Implementation**: `src/google_lens/` (`pipeline.py`, `config.py`, `service.py`).\n- **Core Workflow**:\n  1. Uploads custom image or selects preset sample.\n  2. Launches Chromium browser (visible mode) and submits the image to Google Lens reverse visual search.\n  3. Scrapes resulting visual matches and links.\n  4. Filters, cleans, and verifies public social media profiles across 7 platforms:\n     - Instagram (`instagram.com/`)\n     - TikTok (`tiktok.com/@`)\n     - YouTube (`youtube.com/@`, `youtube.com/c/`, `youtube.com/user/`)\n     - LinkedIn (`linkedin.com/in/`, `linkedin.com/company/`)\n     - Pinterest (`pinterest.com/`)\n     - Facebook (`facebook.com/`)\n     - X / Twitter (`twitter.com/`, `x.com/`)\n  5. Extracts public usernames, computes platform distribution analytics, and displays interactive dataframes and bar charts.",
+    "id": 16
+  },
+  {
+    "source": "05_google_lens_chatbot_and_rag.md",
+    "header": "## Standalone AI Chatbot (`💬 AI Chatbot`)",
+    "text": "## Standalone AI Chatbot (`💬 AI Chatbot`)\n- **Technology**: Local Ollama server with `llama3.2:latest` large language model.\n- **Implementation**: `src/chatbot/` (`chatbot.py`, `config.py`).\n- **Architecture**:\n  - Independent direct conversational assistant.\n  - Does **NOT** use RAG, vector stores, or document retrieval.\n  - Does **NOT** depend on Chart Analysis or Reddit modules.\n  - Supports open-ended technical questions, general programming queries, and system guidance.\n  - Includes connection health checks, timeout handling, and multi-turn session chat history.",
+    "id": 17
+  },
+  {
+    "source": "05_google_lens_chatbot_and_rag.md",
+    "header": "## Project Knowledge RAG Chatbot (`🧠 RAG Chatbot`)",
+    "text": "## Project Knowledge RAG Chatbot (`🧠 RAG Chatbot`)\n- **Technology**: Local Document Ingestion, Embedding Generation, FAISS Vector Index, Semantic Retriever, and Ollama `llama3.2` grounded prompt inference.\n- **Implementation**: `rag/` (`ingestion.py`, `retriever.py`, `rag_pipeline.py`, `config.py`, `documents/`).\n- **Architecture**:\n  1. **Document Loader**: Loads markdown, text, and PDF project documentation from `rag/documents/`.\n  2. **Text Chunking**: Splits text into overlapping segments (chunk size: 500 chars, overlap: 100 chars) preserving source document metadata.\n  3. **Embeddings**: Computes dense vector embeddings locally.\n  4. **Vector Store**: Indexes vectors using FAISS (IndexFlatIP / IndexFlatL2 with normalization) with persistent disk storage (`faiss_index.bin`, `chunks.json`).\n  5. **Semantic Retriever**: Queries the index with cosine similarity, applies relevance thresholds, and extracts Top-$K$ relevant chunks.\n  6. **Grounded LLM Prompting**: Prompts Ollama `llama3.2` with strict project context.\n  7. **Anti-Hallucination**: If context is missing or irrelevant, responds: `\"I couldn't find this information in the project knowledge base.\"`\n  8. **Source Attribution**: Always returns the exact filenames and sources utilized for the generated answer.",
+    "id": 18
+  },
+  {
+    "source": "06_architecture_and_operations.md",
+    "header": "# System Architecture, Tech Stack & Operational Guide",
+    "text": "# System Architecture, Tech Stack & Operational Guide",
+    "id": 19
+  },
+  {
+    "source": "06_architecture_and_operations.md",
+    "header": "## Technology Stack",
+    "text": "## Technology Stack\n- **Language**: Python 3.10+ (tested on Python 3.12).\n- **Web UI & Dashboard**: Streamlit (`app.py`).\n- **Deep Learning**: TensorFlow 2.21, tf-keras, Keras 3.\n- **Computer Vision**: OpenCV (cv2), EasyOCR, Pillow (PIL), Matplotlib.\n- **Machine Learning & EDA**: Scikit-Learn, Pandas, NumPy, Seaborn, SciPy.\n- **Vector Search & RAG**: FAISS (faiss-cpu), scikit-learn embeddings / TF-IDF fallback, JSON metadata store.\n- **Web Automation**: Microsoft Playwright (Chromium headless & headed modes), BeautifulSoup4.\n- **Local Large Language Model**: Ollama (`llama3.2:latest`) running locally on `http://localhost:11434`.",
+    "id": 20
+  },
+  {
+    "source": "06_architecture_and_operations.md",
+    "header": "## Starting the Application",
+    "text": "## Starting the Application\n1. Start Ollama (required for AI Chatbot and RAG Chatbot):\n   ```powershell\n   ollama serve\n   ollama pull llama3.2:latest\n   ```\n2. Launch the Streamlit Dashboard:\n   ```powershell\n   python -m streamlit run app.py\n   ```\n3. Open `http://localhost:8501` in your browser.",
+    "id": 21
+  },
+  {
+    "source": "06_architecture_and_operations.md",
+    "header": "## Rebuilding the RAG Knowledge Base",
+    "text": "## Rebuilding the RAG Knowledge Base\n- In the Streamlit dashboard under the `🧠 RAG Chatbot` tab, click **\"🔄 Rebuild Knowledge Base\"**.\n- Alternatively, run the ingestion script from the command line:\n  ```powershell\n  python rag/ingestion.py\n  ```",
+    "id": 22
+  },
+  {
+    "source": "README.md",
+    "header": "# AI-Powered Multi-Modal Intelligence and Analysis Platform",
+    "text": "# AI-Powered Multi-Modal Intelligence and Analysis Platform\n\nThis repository contains six related data, machine-learning, and computer-vision phases:\n\n1. Reddit lead collection and preprocessing\n2. Exploratory data analysis\n3. Classical machine learning\n4. TensorFlow deep learning\n5. Vehicle detection with YOLOv3 and OpenCV\n6. Chart classification, OCR extraction, and local Ollama question answering\n\nThe main user-facing application is the unified Streamlit intelligence dashboard located at `app.py`.",
+    "id": 23
+  },
+  {
+    "source": "README.md",
+    "header": "## Project Layout",
+    "text": "## Project Layout",
+    "id": 24
+  },
+  {
+    "source": "README.md",
+    "header": "## Project Layout",
+    "text": "## Project Layout\n\n```text\nfinal_task/\n|-- app.py                           Unified Streamlit Dashboard (Primary Console)\n|-- data/\n|   |-- raw/                         Reddit scraper exports\n|   |-- processed/                   Cleaned Reddit data\n|   `-- chart_galaxy/                Chart image dataset and metadata\n|-- models/\n|   |-- chart_classifier/            Keras chart classifier\n|   |-- deep_learning/               Saved ANN & CNN Keras models\n|   `-- trained/                     Classical ML model artifacts\n|-- reports/\n|   |-- chart_analysis/              Chart predictions and extraction reports\n|   |-- deep_learning/               ANN/CNN loss curves & comparison CSVs\n|   |-- eda/                         EDA tables, figures, and insights\n|   `-- ml/                          ML evaluation reports\n|-- scripts/                         Runnable pipeline and utility scripts\n|-- src/\n|   |-- data_collection/             Playwright Reddit scraper\n|   |-- preprocessing/               Cleaning and validation\n|   |-- data_loader/                 Reusable dataset loader\n|   |-- eda/                         Statistical analysis and plots\n|   |-- ml/                          Classical ML training and evaluation\n|   |-- deep_learning/               ANN and CNN implementations\n|   `-- computer_vision/\n|       |-- vehicle_monitoring/      Reusable YOLOv3 detector\n|       `-- chart_analysis/          Chart analysis services & predictor\n|-- tests/                           Unit and integration test suite\n|-- requirements.txt                 Python dependencies\n`-- README.md\n```",
+    "id": 25
+  },
+  {
+    "source": "README.md",
+    "header": "## Requirements and Installation",
+    "text": "## Requirements and Installation\n\n- Python 3.10 or newer is recommended (tested on Python 3.12).\n- Windows users should run the commands below from PowerShell.\n- TensorFlow, PyTorch, EasyOCR, and OpenCV can require substantial disk space and compatible native/runtime support.\n- Internet access is needed for Reddit, Hugging Face dataset preparation, and initial dataset loads.\n\nFrom the repository root:",
+    "id": 26
+  },
+  {
+    "source": "README.md",
+    "header": "## Requirements and Installation",
+    "text": "## Requirements and Installation\n\nFrom the repository root:\n\n```powershell\npython -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npython -m pip install --upgrade pip\npython -m pip install -r requirements.txt\npython -m playwright install chromium\n```\n\nOn macOS or Linux, activate the environment with `source .venv/bin/activate`.",
+    "id": 27
+  },
+  {
+    "source": "README.md",
+    "header": "## Run the Unified Dashboard",
+    "text": "## Run the Unified Dashboard\n\nLaunch the unified multi-modal dashboard from the project root:\n\n```powershell\npython -m streamlit run app.py\n```\n\nOpen the URL printed by Streamlit, normally `http://localhost:8501`.",
+    "id": 28
+  },
+  {
+    "source": "README.md",
+    "header": "### Unified Dashboard Pages",
+    "text": "### Unified Dashboard Pages",
+    "id": 29
+  },
+  {
+    "source": "README.md",
+    "header": "### Unified Dashboard Pages",
+    "text": "### Unified Dashboard Pages\n\n1. **🏠 Overview**: Executive dashboard summary, platform architecture, and model metrics.\n2. **📥 Reddit & EDA**: Dynamic Reddit lead scraping by keyword (e.g. `Flutter developer`, `Python developer`), field cleaning, duplicate removal, and distribution plots.\n3. **🤖 Machine Learning**: Performance metrics, cross-validation scores, and comparison charts for scikit-learn models (SVC, Random Forest, etc.) on Breast Cancer and Diabetes datasets.\n4. **🧠 ANN**: Tabular binary diagnostics on Breast Cancer dataset, interactive Keras ANN training, optimizer comparison (`adam`, `sgd`, `rmsprop`), and loss/accuracy curves.\n5. **🔢 CNN**: MNIST handwritten digit sample preview, Model A vs Model B accuracy/loss comparison, data augmentation impact, and interactive digit prediction.\n6. **🚗 Vehicle Detection**: Real-time vehicle counting and classification (`car`, `motorbike`, `bus`, `truck`) using OpenCV YOLOv3 on uploaded images, video files, or webcam.\n7. **📊 Chart Analysis**: MobileNetV2 layout classification, EasyOCR text parsing, category-value data extraction, and horizontal bar chart plot reconstruction.\n8. **💬 Chart Q&A**: Interactive chat assistant grounded in OCR chart context using local Ollama LLM.",
+    "id": 30
+  },
+  {
+    "source": "README.md",
+    "header": "### Model Requirements & External Services",
+    "text": "### Model Requirements & External Services\n\n- **Vehicle Detection (YOLOv3)**: Requires the following weight files:\n  - `FA23-BCS-481(vehicle_monitoring_project)/vehicle_monitoring_project/models/yolov3.cfg`\n  - `FA23-BCS-481(vehicle_monitoring_project)/vehicle_monitoring_project/models/yolov3.weights`\n  - `FA23-BCS-481(vehicle_monitoring_project)/vehicle_monitoring_project/models/coco.names`\n  *If weights are missing, the UI gracefully displays an alert instead of crashing.*",
+    "id": 31
+  },
+  {
+    "source": "README.md",
+    "header": "### Model Requirements & External Services",
+    "text": "### Model Requirements & External Services\n\nels/coco.names`\n  *If weights are missing, the UI gracefully displays an alert instead of crashing.*\n\n- **Chart Classifier**: Requires the checked-in Keras model artifact:\n  - `models/chart_classifier/chart_classifier.keras`\n\n- **Ollama AI Assistant (Optional)**: Required for conversational Q&A on charts. Start Ollama separately and ensure `llama3.2:latest` is installed:\n\n```powershell\nollama serve\nollama pull llama3.2:latest\n```",
+    "id": 32
+  },
+  {
+    "source": "README.md",
+    "header": "### Model Requirements & External Services",
+    "text": "### Model Requirements & External Services\n\n```powershell\nollama serve\nollama pull llama3.2:latest\n```\n\nThe endpoint is configured at `http://localhost:11434/api/generate`. If Ollama is offline or unavailable, the dashboard handles it gracefully by displaying classification/extraction results alongside a clear offline status message.",
+    "id": 33
+  },
+  {
+    "source": "README.md",
+    "header": "## Run the Pipelines",
+    "text": "## Run the Pipelines\n\nRun commands from the repository root. Scripts add the repository root to `sys.path`, so no package installation of this project is required.",
+    "id": 34
+  },
+  {
+    "source": "README.md",
+    "header": "### Phase 1: Reddit Collection and Cleaning",
+    "text": "### Phase 1: Reddit Collection and Cleaning\n\n```powershell\npython scripts/run_data_pipeline.py\n```\n\nThe scraper uses Playwright and the defaults in `src/data_collection/config.py`. It collects configured Reddit URLs, extracts lead fields, removes duplicates, validates records, and writes:\n\n- `data/raw/reddit_posts.csv`\n- `data/raw/reddit_posts.json`\n- `data/processed/reddit_clean.csv`\n\nThe default scraper opens a visible browser and uses the `browser_profile/` directory for browser state.",
+    "id": 35
+  },
+  {
+    "source": "README.md",
+    "header": "### Phase 2: Exploratory Data Analysis",
+    "text": "### Phase 2: Exploratory Data Analysis\n\n```powershell\npython scripts/run_eda.py\n```\n\nThis reads the processed Reddit CSV and creates summary tables, missing-value and duplicate reports, categorical/numeric analysis, outlier analysis, correlations, figures, and `reports/eda/insights.txt`.",
+    "id": 36
+  },
+  {
+    "source": "README.md",
+    "header": "### Phase 3: Classical Machine Learning",
+    "text": "### Phase 3: Classical Machine Learning\n\n```powershell\npython scripts/run_ml_trainer.py\n```\n\nThe trainer evaluates registered scikit-learn classification and regression models, cross-validation, tuning, and ensemble workflows. Reports are written to `reports/ml/`; serialized artifacts are written to `models/trained/`. The runner uses built-in scikit-learn datasets rather than the Reddit dataset.",
+    "id": 37
+  },
+  {
+    "source": "README.md",
+    "header": "### Phase 4: Deep Learning",
+    "text": "### Phase 4: Deep Learning\n\n```powershell\npython scripts/run_deep_learning.py\n```\n\nThis phase contains TensorFlow/Keras workflows for tabular ANN classification on the Breast Cancer dataset and CNN experiments on MNIST, including optimizer/augmentation comparisons and saved reports under `reports/deep_learning/`.",
+    "id": 38
+  },
+  {
+    "source": "README.md",
+    "header": "### Phase 5: Vehicle Monitoring",
+    "text": "### Phase 5: Vehicle Monitoring\n\nThe reusable API is documented in `src/computer_vision/vehicle_monitoring/README.md`. It processes OpenCV images or videos and returns frame-level detections for `car`, `motorbike`, `bus`, and `truck`.\n\nRequired model files are resolved by the vehicle-monitoring configuration:\n\n```text\nmodels/yolov3.cfg\nmodels/yolov3.weights\nmodels/coco.names\n```\n\nExample:\n\n```python\nimport cv2\nfrom src.computer_vision.vehicle_monitoring import VehicleProcessor",
+    "id": 39
+  },
+  {
+    "source": "README.md",
+    "header": "### Phase 5: Vehicle Monitoring",
+    "text": "### Phase 5: Vehicle Monitoring\n\n```python\nimport cv2\nfrom src.computer_vision.vehicle_monitoring import VehicleProcessor\n\nimage = cv2.imread(\"input.jpg\")\nresult = VehicleProcessor().process_image(image)\ncv2.imwrite(\"annotated.jpg\", result.annotated_frame)\nprint(result.to_dict())\n```",
+    "id": 40
+  },
+  {
+    "source": "README.md",
+    "header": "### Phase 5: Vehicle Monitoring",
+    "text": "### Phase 5: Vehicle Monitoring\n\nrocess_image(image)\ncv2.imwrite(\"annotated.jpg\", result.annotated_frame)\nprint(result.to_dict())\n```\n\nDetection totals are per frame. The reusable detector does not track identities, so video totals do not represent unique vehicles. The nested legacy dashboard also contains optional license-plate OCR and email-alert code; those features are separate from the reusable detector.",
+    "id": 41
+  },
+  {
+    "source": "README.md",
+    "header": "### Phase 6: Chart Analysis Utilities",
+    "text": "### Phase 6: Chart Analysis Utilities\n\nPrepare the ChartGalaxy preview dataset:\n\n```powershell\npython scripts/prepare_chart_galaxy.py\npython scripts/audit_chart_galaxy.py\n```\n\nTrain or rebuild the chart classifier:\n\n```powershell\npython scripts/train_chart_classifier.py\n```\n\nRun prediction for one image:\n\n```powershell\npython scripts/predict_chart.py path\\to\\chart.png --threshold 0.60 --output reports/chart_analysis/prediction.json\n```\n\nGenerate optional examples and reports:",
+    "id": 42
+  },
+  {
+    "source": "README.md",
+    "header": "### Phase 6: Chart Analysis Utilities",
+    "text": "### Phase 6: Chart Analysis Utilities\n\nGenerate optional examples and reports:\n\n```powershell\npython scripts/generate_inference_examples.py\npython scripts/generate_chart_extraction_report.py\npython scripts/generate_ollama_examples.py\n```\n\nThe classifier uses five fixed classes. The extractor combines EasyOCR with grayscale/CLAHE preprocessing and layout heuristics. Numeric extraction is currently implemented for `horizontal_group_bar_chart_03`; other supported chart classes may return labels or metadata without numeric values.",
+    "id": 43
+  },
+  {
+    "source": "README.md",
+    "header": "## Configuration",
+    "text": "## Configuration\n\nThere is currently no environment-variable configuration for the primary pipelines. Important settings are code-defined:",
+    "id": 44
+  },
+  {
+    "source": "README.md",
+    "header": "## Configuration",
+    "text": "## Configuration\n\no environment-variable configuration for the primary pipelines. Important settings are code-defined:\n\n- Reddit URLs, search terms, location, result limit, and browser visibility: `src/data_collection/config.py`\n- Chart model path and confidence threshold: `src/computer_vision/chart_analysis/predictor.py` and `app.py`\n- Ollama URL and model: `src/computer_vision/chart_analysis/service.py`\n- Vehicle model paths and detection thresholds: `src/computer_vision/vehicle_monitoring/config.py`",
+    "id": 45
+  },
+  {
+    "source": "README.md",
+    "header": "## Configuration",
+    "text": "## Configuration\n\n`\n- Vehicle model paths and detection thresholds: `src/computer_vision/vehicle_monitoring/config.py`\n\nDo not commit credentials. The legacy vehicle dashboard looks for `smtp_config.json` or SMTP environment variables when email alerts are enabled; keep those values local.",
+    "id": 46
+  },
+  {
+    "source": "README.md",
+    "header": "## Tests",
+    "text": "## Tests\n\nRun the complete suite:\n\n```powershell\npython -m pytest tests/ -q\n```\n\nRun focused suites:\n\n```powershell\npython -m pytest tests/test_chart_analysis.py -q\npython -m pytest tests/test_vehicle_detector.py -q\npython -m pytest tests/test_vehicle_processor.py -q\npython -m pytest tests/test_pipeline.py -q\npython -m pytest tests/test_ml_trainer.py -q\npython -m pytest tests/test_deep_learning.py -q\n```",
+    "id": 47
+  },
+  {
+    "source": "README.md",
+    "header": "## Tests",
+    "text": "## Tests\n\n -q\npython -m pytest tests/test_ml_trainer.py -q\npython -m pytest tests/test_deep_learning.py -q\n```\n\nSome tests inspect real model/data artifacts or download/cache MNIST, so the complete suite may need the dependencies, checked-in artifacts, and network access described above.",
+    "id": 48
+  },
+  {
+    "source": "README.md",
+    "header": "## Chart Extraction Warnings",
+    "text": "## Chart Extraction Warnings\n\nThe extractor exposes warnings when OCR/layout results need caution, including:\n\n- category and numeric-value count mismatches\n- possible legend or geographic metadata leaking into categories\n- low-confidence OCR text\n\nWhen counts do not match, the implementation truncates pairing to the shorter sequence. Treat extracted values as estimates, especially for charts outside the training distribution.",
+    "id": 49
+  },
+  {
+    "source": "README.md",
+    "header": "## Known Limitations",
+    "text": "## Known Limitations",
+    "id": 50
+  },
+  {
+    "source": "README.md",
+    "header": "## Known Limitations",
+    "text": "## Known Limitations\n\n- The chart classifier is a small proof-of-concept model, not a general chart recognizer.\n- OCR and geometric extraction are sensitive to image quality, fonts, rotation, and chart layout.\n- Ollama answers are grounded in extracted data, but extraction itself can be incomplete or incorrect.\n- Vehicle detection is frame-based and does not provide unique-vehicle tracking.\n- Reddit scraping depends on external site availability and browser behavior.\n- Generated files under `data/`, `reports/`, and model-output directories may change after pipeline runs.",
+    "id": 51
+  },
+  {
+    "source": "README.md",
+    "header": "## Development Notes",
+    "text": "## Development Notes\n\nKeep generated datasets, reports, temporary uploads, and model outputs out of source-control changes unless they are intentional artifacts. When adding a new workflow, document its entry point, required assets, input format, output paths, and a focused test in this README.",
+    "id": 52
+  }
+]

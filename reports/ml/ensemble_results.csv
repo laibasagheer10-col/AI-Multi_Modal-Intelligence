@@ -1,0 +1,5 @@
+model_name,type,mae,mse,rmse,r2_score
+Voting Ensemble,Ensemble,42.1132,2667.4088,51.647,0.4965
+Bagging Ensemble,Ensemble,42.8236,2707.954,52.038,0.4889
+Boosting Ensemble,Ensemble,42.9575,2725.5389,52.2067,0.4856
+Stacking Ensemble,Ensemble,42.3526,2753.7671,52.4763,0.4802

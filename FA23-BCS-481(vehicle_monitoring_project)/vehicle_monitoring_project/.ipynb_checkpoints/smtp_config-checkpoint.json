@@ -1,0 +1,9 @@
+{
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "username": "laibasagheer10@gmail.com",
+    "password": "ydtg dcjm erhj qzwc",
+    "from_email": "laibasagheer10@gmail.com",
+    "to_email": "muneebch185185@gmail.com",
+    "use_tls": true
+}

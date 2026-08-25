@@ -1,0 +1,12 @@
+{
+  "image_path": "D:\\internship\\final_task (2)\\final_task\\data\\chart_galaxy\\test\\alluvial_diagram_plain_chart_01\\00000671.png",
+  "predicted_class": "alluvial_diagram_01_dark",
+  "confidence": 0.6667973399162292,
+  "probabilities": {
+    "alluvial_diagram_plain_chart_01": 0.008980665355920792,
+    "alluvial_diagram_01_dark": 0.6667973399162292,
+    "bump_chart_09": 0.2487715482711792,
+    "bump_chart_13": 0.05538597330451012,
+    "horizontal_group_bar_chart_03": 0.02006452903151512
+  }
+}

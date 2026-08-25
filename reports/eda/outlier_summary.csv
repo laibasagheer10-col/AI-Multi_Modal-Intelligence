@@ -1,0 +1,13 @@
+,Q1,Q3,IQR,lower_bound,upper_bound,outlier_count,outlier_percentage
+lead_score,70.0,70.0,0.0,70.0,70.0,0.0,0.0
+email,,,,,,0.0,0.0
+phone,,,,,,0.0,0.0
+whatsapp,,,,,,0.0,0.0
+website,,,,,,0.0,0.0
+negative_flags,,,,,,0.0,0.0
+agent_notes,,,,,,0.0,0.0
+score,70.0,70.0,0.0,70.0,70.0,0.0,0.0
+title_length,45.0,45.0,0.0,45.0,45.0,0.0,0.0
+post_text_length,535.0,535.0,0.0,535.0,535.0,0.0,0.0
+title_word_count,6.0,6.0,0.0,6.0,6.0,0.0,0.0
+post_text_word_count,104.0,104.0,0.0,104.0,104.0,0.0,0.0
